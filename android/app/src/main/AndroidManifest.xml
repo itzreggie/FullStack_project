@@ -13,7 +13,7 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     
     <application
-        android:label="Aught"
+        android:label="Ahtet"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
