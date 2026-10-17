@@ -1,9 +1,12 @@
+import 'dart:ui';
+
 import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'device_location.dart';
 import 'supabase_service.dart';
 
+@pragma('vm:entry-point')
 class BackgroundLocationService {
   static Future<void> initializeService() async {
     final service = FlutterBackgroundService();
@@ -11,9 +14,12 @@ class BackgroundLocationService {
     await service.configure(
       androidConfiguration: AndroidConfiguration(
         onStart: onStart,
-        autoStart: true,
+        autoStart: false,
         isForegroundMode: true,
+        initialNotificationTitle: 'Ahtet location tracking',
+        initialNotificationContent: 'Location tracking is active',
         foregroundServiceNotificationId: 888,
+        foregroundServiceTypes: [AndroidForegroundType.location],
       ),
       iosConfiguration: IosConfiguration(
         onForeground: onStart,
@@ -24,6 +30,8 @@ class BackgroundLocationService {
 
   @pragma('vm:entry-point')
   static void onStart(ServiceInstance service) async {
+    DartPluginRegistrant.ensureInitialized();
+
     if (service is AndroidServiceInstance) {
       service.on('stopService').listen((event) {
         service.stopSelf();
