@@ -625,7 +625,7 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
 
       // Load the circular image using the service
       final Uint8List imageData = await ImageMarkerService.createCircularMarker(
-        assetPath: "lib/assets/andriii.jpg",
+        assetPath: "lib/assets/child_1.jpg",
         size: 600,
       );
 

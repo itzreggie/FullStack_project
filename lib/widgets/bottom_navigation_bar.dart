@@ -63,7 +63,7 @@ class AppBottomNavigationBar extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 image: DecorationImage(
-                  image: AssetImage('lib/assets/andriii.jpg'),
+                  image: AssetImage('lib/assets/child_1.jpg'),
                   fit: BoxFit.cover,
                 ),
               ),
