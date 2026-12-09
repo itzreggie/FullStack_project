@@ -1,7 +1,7 @@
 {
-  "name": "aught-backend",
+  "name": "ahtet-backend",
   "version": "1.0.0",
-  "description": "Backend for Aught project",
+  "description": "Backend for Ahtet project",
   "main": "index.js",
   "engines": {
     "node": ">=20"
